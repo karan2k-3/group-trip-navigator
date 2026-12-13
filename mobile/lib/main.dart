@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'ai_page.dart';
 
 class TripAiService {
   static const _baseUrl = 'http://127.0.0.1:8000';
@@ -49,7 +50,7 @@ class AppColors {
   static const paper = Color(0xFFFFFDF8);
   static const lime = Color(0xFFD7F04E);
   static const muted = Color(0xFF68746D);
-  static const line = Color(0xFFDCDed6);
+  static const line = Color(0xFFDCDED6);
   static const paleLime = Color(0xFFE8EECE);
   static const darkCard = Color(0xFF202D27);
 }
@@ -150,9 +151,10 @@ class _TripHomeState extends State<TripHome> {
     ItineraryPage(),
     BudgetPage(),
     ChatPage(),
+    AiPage(),
   ];
 
-  final _titles = ['TripSync', 'Itinerary', 'Budget', 'Group chat'];
+  final _titles = ['TripSync', 'Itinerary', 'Budget', 'Group chat', 'Wayfinder AI'];
 
   @override
   Widget build(BuildContext context) {
@@ -223,6 +225,11 @@ class _TripHomeState extends State<TripHome> {
             icon: Icon(Icons.chat_bubble_outline),
             selectedIcon: Icon(Icons.chat_bubble),
             label: 'Chat',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.auto_awesome_outlined),
+            selectedIcon: Icon(Icons.auto_awesome),
+            label: 'AI',
           ),
         ],
       ),
